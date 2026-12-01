@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Lint, test, synth
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Unit tests (job + infrastructure)
+        run: pytest -q
+
+      - name: CDK synth
+        run: npx -y aws-cdk@2.1148.0 synth -q
+        env:
+          CDK_DEFAULT_ACCOUNT: "111111111111"   # placeholder; synth does not touch AWS
+
+      - name: Build processing image
+        run: docker build -t snapshot-job:ci job

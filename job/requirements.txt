@@ -1,0 +1,2 @@
+pyiceberg[glue,pyarrow]==0.10.0
+pyarrow==21.0.0

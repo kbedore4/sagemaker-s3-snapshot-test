@@ -1,0 +1,41 @@
+order_id,order_date,customer_id,product,quantity,unit_price,status
+ORD-00001,2026-12-01,CUST-0008,Trekking Poles,1,89.95,placed
+ORD-00002,2026-12-01,CUST-0018,Trekking Poles,2,89.95,placed
+ORD-00003,2026-12-01,CUST-0009,Insulated Water Bottle,1,34.50,placed
+ORD-00004,2026-12-01,CUST-0048,Trekking Poles,1,89.95,placed
+ORD-00005,2026-12-01,CUST-0028,Packable Rain Jacket,1,159.00,placed
+ORD-00006,2026-12-01,CUST-0006,Trail Running Shoes,2,129.00,placed
+ORD-00007,2026-12-01,CUST-0033,Insulated Water Bottle,1,34.50,placed
+ORD-00008,2026-12-01,CUST-0013,Packable Rain Jacket,4,159.00,placed
+ORD-00009,2026-12-01,CUST-0029,Insulated Water Bottle,3,34.50,placed
+ORD-00010,2026-12-01,CUST-0049,Trail Running Shoes,2,129.00,placed
+ORD-00011,2026-12-01,CUST-0028,Trekking Poles,3,89.95,placed
+ORD-00012,2026-12-01,CUST-0010,Merino Wool Socks,2,18.00,placed
+ORD-00013,2026-12-01,CUST-0007,Merino Wool Socks,1,18.00,placed
+ORD-00014,2026-12-01,CUST-0007,Headlamp 400lm,3,49.99,placed
+ORD-00015,2026-12-01,CUST-0039,Merino Wool Socks,3,18.00,placed
+ORD-00016,2026-12-01,CUST-0047,Trail Running Shoes,4,129.00,placed
+ORD-00017,2026-12-01,CUST-0008,Packable Rain Jacket,4,159.00,placed
+ORD-00018,2026-12-01,CUST-0036,Trail Running Shoes,3,129.00,placed
+ORD-00019,2026-12-01,CUST-0040,Trekking Poles,3,89.95,placed
+ORD-00020,2026-12-01,CUST-0013,Packable Rain Jacket,1,159.00,placed
+ORD-00021,2026-12-01,CUST-0043,Trail Running Shoes,2,129.00,placed
+ORD-00022,2026-12-01,CUST-0006,Merino Wool Socks,2,18.00,placed
+ORD-00023,2026-12-01,CUST-0025,Trail Running Shoes,3,129.00,placed
+ORD-00024,2026-12-01,CUST-0041,Headlamp 400lm,3,49.99,placed
+ORD-00025,2026-12-01,CUST-0024,Insulated Water Bottle,3,34.50,placed
+ORD-00026,2026-12-01,CUST-0043,Insulated Water Bottle,3,34.50,placed
+ORD-00027,2026-12-01,CUST-0060,Trekking Poles,1,89.95,placed
+ORD-00028,2026-12-01,CUST-0041,Packable Rain Jacket,2,159.00,placed
+ORD-00029,2026-12-01,CUST-0047,Packable Rain Jacket,2,159.00,placed
+ORD-00030,2026-12-01,CUST-0030,Insulated Water Bottle,4,34.50,placed
+ORD-00031,2026-12-01,CUST-0060,Merino Wool Socks,2,18.00,placed
+ORD-00032,2026-12-01,CUST-0021,Trekking Poles,1,89.95,placed
+ORD-00033,2026-12-01,CUST-0053,Insulated Water Bottle,1,34.50,placed
+ORD-00034,2026-12-01,CUST-0026,Merino Wool Socks,3,18.00,placed
+ORD-00035,2026-12-01,CUST-0014,Trail Running Shoes,3,129.00,placed
+ORD-00036,2026-12-01,CUST-0042,Insulated Water Bottle,4,34.50,placed
+ORD-00037,2026-12-01,CUST-0057,Headlamp 400lm,4,49.99,placed
+ORD-00038,2026-12-01,CUST-0017,Insulated Water Bottle,2,34.50,placed
+ORD-00039,2026-12-01,CUST-0048,Insulated Water Bottle,3,34.50,placed
+ORD-00040,2026-12-01,CUST-0038,Trekking Poles,4,89.95,placed

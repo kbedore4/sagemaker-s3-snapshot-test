@@ -1,0 +1,6 @@
+order_id,order_date,customer_id,product,quantity,unit_price,status
+ORD-00001,2026-12-01,CUST-0008,Trekking Poles,1,89.95,cancelled
+ORD-00001,2026-12-01,CUST-0018,Trekking Poles,2,89.95,paid
+ORD-00003,2026-12-01,CUST-0009,Insulated Water Bottle,-3,34.50,shipped
+ORD-00004,2026-12-01,CUST-0048,Trekking Poles,1,89.95,teleported
+ORD-00005,2026-12-01,CUST-0028,Packable Rain Jacket,1,159.00,shipped

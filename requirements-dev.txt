@@ -1,0 +1,5 @@
+-r job/requirements.txt
+pyiceberg[sql-sqlite]==0.10.0
+boto3
+pytest==9.2.0
+ruff==0.17.6

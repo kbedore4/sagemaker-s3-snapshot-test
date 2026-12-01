@@ -1,0 +1,8 @@
+{
+  "app": "python3 app.py",
+  "watch": {"include": ["**"], "exclude": ["cdk.out", "tests", ".venv", "**/__pycache__"]},
+  "context": {
+    "@aws-cdk/aws-iam:minimizePolicies": true,
+    "@aws-cdk/core:target-partitions": ["aws"]
+  }
+}

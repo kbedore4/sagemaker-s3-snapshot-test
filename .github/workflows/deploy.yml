@@ -1,0 +1,69 @@
+name: Deploy
+
+# Deploys to AWS after CI passes on main. Uses GitHub OIDC: no AWS keys are stored in GitHub.
+# One-time setup: see "Connect GitHub to AWS" in README.md.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # needed to request the OIDC token
+  contents: read
+
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: false
+
+jobs:
+  deploy-dev:
+    name: Deploy to dev
+    if: >-
+      vars.AWS_DEPLOY_ROLE_ARN != '' &&
+      (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    env:
+      AWS_REGION: us-east-2
+      DEPLOY_REGION: us-east-2
+      ENV_NAME: dev
+      ALERT_EMAIL: ${{ vars.ALERT_EMAIL }}
+      BUDGET_USD: ${{ vars.BUDGET_USD || '20' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Get AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-2
+
+      - name: Show what will change
+        run: npx -y aws-cdk@2.1148.0 diff || true
+
+      - name: Deploy
+        run: npx -y aws-cdk@2.1148.0 deploy --all --require-approval never --outputs-file cdk-outputs.json
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "## Deployed stack outputs" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f cdk-outputs.json ]; then
+            echo '```json' >> "$GITHUB_STEP_SUMMARY"; cat cdk-outputs.json >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
