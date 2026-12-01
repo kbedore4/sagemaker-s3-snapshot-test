@@ -22,11 +22,12 @@ jobs:
   deploy-dev:
     name: Deploy to dev
     if: >-
-      vars.AWS_DEPLOY_ROLE_ARN != '' &&
       (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     env:
       AWS_REGION: us-east-2
+      # Created by bootstrap/github-oidc.yaml. A repository variable of the same name overrides it.
+      DEPLOY_ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN || 'arn:aws:iam::101267680299:role/github-deploy-sagemaker-s3-snapshot-test' }}
       DEPLOY_REGION: us-east-2
       ENV_NAME: dev
       ALERT_EMAIL: ${{ vars.ALERT_EMAIL }}
@@ -51,7 +52,7 @@ jobs:
       - name: Get AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-to-assume: ${{ env.DEPLOY_ROLE_ARN }}
           aws-region: us-east-2
 
       - name: Show what will change

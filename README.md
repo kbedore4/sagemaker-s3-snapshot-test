@@ -48,7 +48,7 @@ single Iceberg commit, so you get exactly **one snapshot per file**. Older versi
   table), `cdk synth`, and a Docker build of the processing image.
 * **Merge to `main`:** once CI passes, `deploy.yml` signs in to AWS through GitHub OIDC, shows `cdk diff`
   and runs `cdk deploy`.
-  It does nothing until the repository variable `AWS_DEPLOY_ROLE_ARN` is set.
+  The deploy role ARN is set in `deploy.yml`; a repository variable `AWS_DEPLOY_ROLE_ARN` overrides it.
 
 ## One-time setup: connect GitHub to AWS
 
