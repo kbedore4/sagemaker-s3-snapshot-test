@@ -25,6 +25,7 @@ from aws_cdk import aws_iam as iam
 from aws_cdk import aws_lambda as lambda_
 from aws_cdk import aws_logs as logs
 from aws_cdk import aws_s3 as s3
+from aws_cdk import aws_s3_deployment as s3deploy
 from aws_cdk import aws_sagemaker as sagemaker
 from aws_cdk import aws_sns as sns
 from aws_cdk import aws_sns_subscriptions as subs
@@ -71,6 +72,16 @@ class SnapshotPipelineStack(Stack):
             "ArtifactsBucket",
             lifecycle_rules=[s3.LifecycleRule(prefix="athena-results/", expiration=Duration.days(30))],
             **bucket_defaults,
+        )
+
+        # Sample files go to samples/ (which does NOT trigger the pipeline). Copy one into incoming/ to run it.
+        s3deploy.BucketDeployment(
+            self,
+            "SampleData",
+            sources=[s3deploy.Source.asset(str(ROOT / "sample_data"))],
+            destination_bucket=landing,
+            destination_key_prefix="samples/",
+            prune=True,
         )
 
         glue_db = glue.CfnDatabase(

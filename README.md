@@ -80,11 +80,12 @@ You need an AWS sign-in with admin rights for these steps. Do them once, in **AW
 
 ## Try it
 
-Upload a sample file into the `incoming/` folder of the landing bucket. The bucket name is in the
-deploy job summary under `DropFilesHere`. Use the S3 console, or:
+Each deploy copies `sample_data/` to the landing bucket under `samples/`, which does not trigger
+anything. To run the pipeline, copy a file into `incoming/`, for example from AWS CloudShell:
 
 ```bash
-aws s3 cp sample_data/orders_2026-12-01.csv s3://<LandingBucketName>/incoming/
+B=<LandingBucketName>   # from the deploy job summary
+aws s3 cp s3://$B/samples/orders_2026-12-01.csv s3://$B/incoming/
 ```
 
 Watch the run in **SageMaker AI → Pipelines → orders-snapshot-dev**, or on the CloudWatch dashboard
