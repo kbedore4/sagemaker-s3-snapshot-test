@@ -49,6 +49,12 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Show OIDC identity (claims only, never the token)
+        run: |
+          curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" \
+          | python3 -c "import sys,json,base64; t=json.load(sys.stdin)['value'].split('.')[1]; t+='='*(-len(t)%4); c=json.loads(base64.urlsafe_b64decode(t)); print(json.dumps({k: c.get(k) for k in ('sub','aud','ref','event_name')}, indent=2))"
+
       - name: Get AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
