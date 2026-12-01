@@ -64,11 +64,13 @@ You need an AWS sign-in with admin rights for these steps. Do them once, in **AW
    aws cloudformation deploy --region us-east-2 \
      --template-file github-oidc.yaml --stack-name github-oidc-sagemaker-s3-snapshot-test \
      --capabilities CAPABILITY_NAMED_IAM \
-     --parameter-overrides GitHubOwner=<your-github-username>
+     --parameter-overrides GitHubOwner=<your-github-username> GitHubOwnerId=<owner-id> RepoId=<repo-id>
    aws cloudformation describe-stacks --region us-east-2 --stack-name github-oidc-sagemaker-s3-snapshot-test \
      --query "Stacks[0].Outputs[0].OutputValue" --output text
    ```
    If the account already has a GitHub OIDC provider, add `CreateOIDCProvider=false`.
+   The numeric ids are in the `sub` that the Deploy job's "Show OIDC identity" step prints;
+   GitHub's newer token subjects include them (`repo:OWNER@OWNERID/REPO@REPOID:ref:refs/heads/main`).
 3. **Add repository variables in GitHub.** Go to *Settings → Secrets and variables → Actions → Variables*:
    * `AWS_DEPLOY_ROLE_ARN`: the ARN printed in step 2
    * `ALERT_EMAIL`: where failure alerts and budget warnings go

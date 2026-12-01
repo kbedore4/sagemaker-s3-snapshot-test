@@ -10,6 +10,14 @@ Parameters:
   RepoName:
     Type: String
     Default: sagemaker-s3-snapshot-test
+  GitHubOwnerId:
+    Type: String
+    Default: ""
+    Description: Numeric GitHub user/org id. GitHub's newer OIDC subjects look like repo:OWNER@OWNERID/REPO@REPOID:...
+  RepoId:
+    Type: String
+    Default: ""
+    Description: Numeric GitHub repository id (see GitHubOwnerId)
   CreateOIDCProvider:
     Type: String
     AllowedValues: ["true", "false"]
@@ -46,7 +54,10 @@ Resources:
             Condition:
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
-                token.actions.githubusercontent.com:sub: !Sub repo:${GitHubOwner}/${RepoName}:ref:refs/heads/main
+                # Only the main branch of this one repository, in either subject format GitHub issues.
+                token.actions.githubusercontent.com:sub:
+                  - !Sub repo:${GitHubOwner}/${RepoName}:ref:refs/heads/main
+                  - !Sub repo:${GitHubOwner}@${GitHubOwnerId}/${RepoName}@${RepoId}:ref:refs/heads/main
       Policies:
         - PolicyName: use-cdk-bootstrap-roles
           PolicyDocument:
